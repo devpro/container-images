@@ -70,7 +70,7 @@ jobs:
     strategy:
       matrix:
         image-name: ${{ fromJSON(needs.select.outputs.runner-images) }}
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@5379b9d0052e3b233ec2e56ba8678e827361b89e
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@398cf79719f90e41e3407bc9f060e297629d800d
     with:
       container-registry: ghcr.io
       create-latest: ${{ github.ref_name == 'main' }}
@@ -79,7 +79,7 @@ jobs:
       image-path: ghcr.io/${{ github.repository_owner }}
       image-tag: "1.0.${{ github.run_id }}"
       arm64-runner: ubuntu-26.04-arm
-      workflow-parts-version: 5379b9d0052e3b233ec2e56ba8678e827361b89e
+      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
     secrets:
       container-registry-username: ${{ github.actor }}
       container-registry-password: ${{ secrets.GITHUB_TOKEN }}
@@ -97,7 +97,7 @@ jobs:
     strategy:
       matrix:
         node: ["22", "24"]
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@5379b9d0052e3b233ec2e56ba8678e827361b89e
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@398cf79719f90e41e3407bc9f060e297629d800d
     with:
       container-registry: ghcr.io
       # latest is the default Node.js of ubuntu-latest.
@@ -108,7 +108,7 @@ jobs:
       image-path: ghcr.io/${{ github.repository_owner }}
       image-tag: ${{ github.ref_name == 'main' && matrix.node || format('{0}-1.0.{1}', matrix.node, github.run_id) }}
       arm64-runner: ubuntu-26.04-arm
-      workflow-parts-version: 5379b9d0052e3b233ec2e56ba8678e827361b89e
+      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
     secrets:
       container-registry-username: ${{ github.actor }}
       container-registry-password: ${{ secrets.GITHUB_TOKEN }}
@@ -124,7 +124,7 @@ jobs:
     strategy:
       matrix:
         node: ["22", "24"]
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@5379b9d0052e3b233ec2e56ba8678e827361b89e
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@398cf79719f90e41e3407bc9f060e297629d800d
     with:
       container-registry: ghcr.io
       create-latest: ${{ github.ref_name == 'main' && matrix.node == '24' }}
@@ -135,7 +135,7 @@ jobs:
       image-path: ghcr.io/${{ github.repository_owner }}
       image-tag: ${{ github.ref_name == 'main' && matrix.node || format('{0}-1.0.{1}', matrix.node, github.run_id) }}
       arm64-runner: ubuntu-26.04-arm
-      workflow-parts-version: 5379b9d0052e3b233ec2e56ba8678e827361b89e
+      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
     secrets:
       container-registry-username: ${{ github.actor }}
       container-registry-password: ${{ secrets.GITHUB_TOKEN }}
@@ -148,7 +148,7 @@ jobs:
       contents: read
       id-token: write
       packages: write
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@5379b9d0052e3b233ec2e56ba8678e827361b89e
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@398cf79719f90e41e3407bc9f060e297629d800d
     with:
       container-registry: ghcr.io
       create-latest: ${{ github.ref_name == 'main' }}
@@ -158,7 +158,7 @@ jobs:
       image-path: ghcr.io/${{ github.repository_owner }}
       image-tag: "1.0.${{ github.run_id }}"
       arm64-runner: ubuntu-26.04-arm
-      workflow-parts-version: 5379b9d0052e3b233ec2e56ba8678e827361b89e
+      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
     secrets:
       container-registry-username: ${{ github.actor }}
       container-registry-password: ${{ secrets.GITHUB_TOKEN }}
@@ -173,7 +173,7 @@ jobs:
     strategy:
       matrix:
         image-name: ${{ fromJSON(needs.select.outputs.demo-images) }}
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@5379b9d0052e3b233ec2e56ba8678e827361b89e
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@398cf79719f90e41e3407bc9f060e297629d800d
     with:
       container-registry: docker.io
       create-latest: ${{ github.ref_name == 'main' }}
@@ -182,7 +182,7 @@ jobs:
       image-path: docker.io/devprofr
       image-tag: "1.0.${{ github.run_id }}"
       image-platform: linux/amd64
-      workflow-parts-version: 5379b9d0052e3b233ec2e56ba8678e827361b89e
+      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
       working-directory: src/${{ matrix.image-name }}
     secrets:
       container-registry-username: ${{ secrets.DOCKERHUB_USERNAME }}
