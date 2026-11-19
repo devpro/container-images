@@ -7,3 +7,7 @@ CVE-2026-17106
 # golang.org/x/net 0.60.0 in docker-compose 5.7.1 of docker:29-cli and still in 5.8.0, the latest release (checked 2026-11-17), fixed in 0.62.0
 # The entry expires on its own, so that a release built with x/net 0.62 is looked for again.
 CVE-2026-78661 exp:2026-11-24
+
+# Go stdlib 1.26.10 in terraform 1.17.2 and 1.27.3 in pebble 1.33.2 of ubuntu:26.04, the latest releases (checked 2026-11-19), fixed in Go 1.26.11 and 1.27.4
+# The entry expires on its own, so that releases built with a fixed Go are looked for again.
+CVE-2026-97054 exp:2026-11-26
