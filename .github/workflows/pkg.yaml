@@ -96,7 +96,7 @@ jobs:
       packages: write
     strategy:
       matrix:
-        node: ["22", "24"]
+        node: ["22", "24", "26"]
     uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@398cf79719f90e41e3407bc9f060e297629d800d
     with:
       container-registry: ghcr.io
@@ -123,7 +123,7 @@ jobs:
       packages: write
     strategy:
       matrix:
-        node: ["22", "24"]
+        node: ["22", "24", "26"]
     uses: devpro/github-workflow-parts/.github/workflows/reusable-container-publication.yml@398cf79719f90e41e3407bc9f060e297629d800d
     with:
       container-registry: ghcr.io

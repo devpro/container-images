@@ -21,6 +21,7 @@ Tag      | Node.js
 ---------|--------
 `22`     | 22
 `24`     | 24
+`26`     | 26
 `latest` | 24
 
 These are the majors the `ubuntu-latest` tools cache holds.
