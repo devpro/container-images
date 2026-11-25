@@ -2,7 +2,8 @@
 # Each entry names a finding with no release to move to yet, and is removed once there is one.
 
 # moby/go-archive 0.2.0 in docker-buildx 0.39.0 and still in 0.39.1, the latest release (checked 2026-11-25), fixed in 0.3.0
-CVE-2026-17106
+# The entry expires on its own, so that a release built with go-archive 0.3 is looked for again.
+CVE-2026-17106 exp:2026-12-02
 
 # golang.org/x/net 0.60.0 in docker-compose 5.7.1 of docker:29-cli and still in 5.8.0, the latest release (checked 2026-11-25), fixed in 0.62.0
 # The entry expires on its own, so that a release built with x/net 0.62 is looked for again.
