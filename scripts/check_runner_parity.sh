@@ -4,11 +4,14 @@
 # Versions within an implementation are left out, as the runner image and the image are rebuilt on different days from the same archive.
 # Git is reported only, as the runner installs it from the git-core PPA, a third party repository the image does without.
 #
-# Usage: scripts/check_runner_parity.sh <image>
+# Usage: scripts/check_runner_parity.sh <image> [tool]...
+# Each tool after the image is left out, because the image does not aim to have it, Node.js in the Ruby image for example.
 
 set -euo pipefail
 
-image="${1:?Usage: $0 <image>}"
+image="${1:?Usage: $0 <image> [tool]...}"
+shift
+skipped=" $* "
 
 # Prints one "tool=implementation" line per tool.
 # It is a function so that its text, given by declare -f, runs as is on both sides, the image's bash expanding it rather than the runner's.
@@ -25,6 +28,8 @@ probe() {
   echo "bash=${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}"
   # A job asking for a Node.js major gets it from the runner tools cache, while a container job runs the one of the image.
   echo "node=$(node --version 2>/dev/null | sed 's/^v\([0-9]*\).*/\1/')"
+  # Ruby is compared on its minor version, because a gem can require a newer Ruby than the one of the image.
+  echo "ruby=$(ruby -e 'print RUBY_VERSION[/\A\d+\.\d+/]' 2>/dev/null)"
 }
 
 runner=$(probe)
@@ -36,6 +41,10 @@ echo "git on the runner: $(git --version), in the image: $(docker run --rm --ent
 status=0
 while IFS=$'\t' read -r on_runner on_image; do
   tool="${on_runner%%=*}"
+  if [[ "$skipped" == *" ${tool} "* ]]; then
+    echo "⏭️ ${tool}: left out"
+    continue
+  fi
   if [ "$on_runner" = "$on_image" ]; then
     echo "✅ ${tool}: ${on_runner#*=}"
   else

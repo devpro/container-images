@@ -36,6 +36,7 @@ jobs:
           - image-name: ubuntu-dotnet
           - image-name: ubuntu-dotnet-playwright
             base-image-definition: src/ubuntu-dotnet/Dockerfile
+          - image-name: ubuntu-ruby
     uses: devpro/github-workflow-parts/.github/workflows/reusable-container-scan.yml@398cf79719f90e41e3407bc9f060e297629d800d
     with:
       base-image-definition: ${{ matrix.base-image-definition || '' }}
@@ -45,10 +46,17 @@ jobs:
       image-tag: "1.0.${{ github.run_id }}"
       workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
 
-  # The Node images exist to fail locally what ubuntu-latest fails, so they are held to the userland of the runner this job runs on.
+  # The Node and Ruby images exist to fail locally what ubuntu-latest fails, so they are held to the userland of the runner this job runs on.
   # The Playwright image adds libraries on top, never a tool a script calls, so the base is the one compared.
   runner-parity:
-    name: Runner parity ubuntu-node
+    name: "Runner parity ${{ matrix.image-name }}"
+    strategy:
+      matrix:
+        include:
+          - image-name: ubuntu-node
+            skipped: ruby
+          - image-name: ubuntu-ruby
+            skipped: node
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -57,9 +65,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the image
-        run: docker build --pull --tag ubuntu-node:parity src/ubuntu-node
+        env:
+          IMAGE_NAME: ${{ matrix.image-name }}
+        run: docker build --pull --tag "${IMAGE_NAME}:parity" "src/${IMAGE_NAME}"
       - name: Compare the image with the runner
-        run: scripts/check_runner_parity.sh ubuntu-node:parity
+        env:
+          IMAGE_NAME: ${{ matrix.image-name }}
+          SKIPPED: ${{ matrix.skipped }}
+        run: scripts/check_runner_parity.sh "${IMAGE_NAME}:parity" "$SKIPPED"
 
   demo-image-scan:
     name: "Image ${{ matrix.image-name }}"

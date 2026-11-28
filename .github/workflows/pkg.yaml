@@ -34,7 +34,7 @@ jobs:
         env:
           IMAGES: ${{ inputs.images }}
         run: |
-          runner='["alpine-node","ubuntu-dotnet"]'
+          runner='["alpine-node","ubuntu-dotnet","ubuntu-ruby"]'
           # Images built on another one, or once per Node.js major, have jobs of their own.
           own='["ubuntu-node","ubuntu-node-playwright","ubuntu-dotnet-playwright"]'
           demo='["cow-demo","game-2048","rancher-helloworld","redirect-server"]'
