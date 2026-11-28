@@ -45,6 +45,11 @@ while IFS=$'\t' read -r on_runner on_image; do
     echo "⏭️ ${tool}: left out"
     continue
   fi
+  # Compares Ruby only when the runner has it, because the Bundler action otherwise installs the Ruby of the Ubuntu packages, as the image does.
+  if [ "$on_runner" = "ruby=" ]; then
+    echo "⏭️ ruby: not on the runner, ${on_image#*=} in $image"
+    continue
+  fi
   if [ "$on_runner" = "$on_image" ]; then
     echo "✅ ${tool}: ${on_runner#*=}"
   else
