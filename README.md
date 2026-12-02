@@ -11,6 +11,7 @@ Container images for multiple use cases.
 * [.NET (Ubuntu)](src/ubuntu-dotnet/README.md)
 * [JavaScript and Playwright (Ubuntu)](src/ubuntu-node-playwright/README.md)
 * [.NET and Playwright (Ubuntu)](src/ubuntu-dotnet-playwright/README.md)
+* [Ruby and Puppet modules (Ubuntu)](src/ubuntu-ruby/README.md)
 
 They run on the Ubuntu release of `ubuntu-latest`, so a script behaves in a local run as on a GitHub hosted runner.
 
