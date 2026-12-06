@@ -28,3 +28,9 @@ CVE-2026-140249 exp:2026-12-09
 CVE-2026-140250 exp:2026-12-09
 CVE-2026-140251 exp:2026-12-09
 CVE-2026-140252 exp:2026-12-09
+
+# tar 7.5.22 bundled in npm 12.2.3 and 7.5.24 bundled in pnpm 12.26.0, the latest releases (checked 2026-12-07), fixed only in tar 8.0.0
+# The entry expires on its own, so that an npm and a pnpm release bundling tar 8 are looked for again.
+CVE-2026-140229 exp:2026-12-10
+CVE-2026-140230 exp:2026-12-10
+CVE-2026-140231 exp:2026-12-10
