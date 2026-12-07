@@ -5,7 +5,7 @@
 ## Content
 
 - .NET SDK 10.0 (`mcr.microsoft.com/dotnet/sdk:10.0`, Ubuntu based)
-- OpenJDK 21 JRE, for the Sonar scanner
+- OpenJDK 25 JRE, the default Java of `ubuntu-latest`, for the Sonar scanner
 - Terraform
 
 Browser tests with Playwright run on [Ubuntu .NET Playwright](../ubuntu-dotnet-playwright/README.md).
