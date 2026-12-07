@@ -15,7 +15,7 @@ FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION}-${UBUNTU_CODENAME}
 # The SDK image is rebuilt less often than Ubuntu publishes security fixes, which an image scan reports.
 RUN apt-get update \
   && apt-get upgrade -y \
-  && apt-get install -y --no-install-recommends openjdk-21-jre-headless \
+  && apt-get install -y --no-install-recommends openjdk-25-jre-headless \
   && rm -rf /var/lib/apt/lists/*
 
 COPY --from=terraform /bin/terraform /usr/local/bin/terraform

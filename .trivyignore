@@ -1,30 +1,36 @@
 # Read by Trivy from the directory it scans from, which is the repository root in the scan job.
 # Each entry names a finding with no release to move to yet, and is removed once there is one.
 
-# moby/go-archive 0.2.0 in docker-buildx 0.39.0 and still in 0.39.1, the latest release (checked 2026-12-02), fixed in 0.3.0
+# moby/go-archive 0.2.0 in docker-buildx 0.39.0 and still in 0.39.1, the latest release (checked 2026-12-07), fixed in 0.3.0
 # The entry expires on its own, so that a release built with go-archive 0.3 is looked for again.
-CVE-2026-17106 exp:2026-12-09
+CVE-2026-17106 exp:2026-12-14
 
-# golang.org/x/net 0.60.0 in docker-compose 5.7.1 of docker:29-cli and still in 5.8.1, the latest release (checked 2026-12-02), fixed in 0.62.0
+# golang.org/x/net 0.60.0 in docker-compose 5.7.1 of docker:29-cli and still in 5.8.1, the latest release (checked 2026-12-07), fixed in 0.62.0
 # The entry expires on its own, so that a release built with x/net 0.62 is looked for again.
-CVE-2026-78661 exp:2026-12-09
+CVE-2026-78661 exp:2026-12-14
 
-# tar 7.5.22 bundled in npm 12.2.3, the latest release (checked 2026-12-02), fixed in tar 7.5.24 and 8.0.x
+# tar 7.5.22 bundled in npm 12.2.3, the latest release (checked 2026-12-07), fixed in tar 7.5.24 and 8.0.x
 # The entry expires on its own, so that an npm release bundling a fixed tar is looked for again.
-CVE-2026-140234 exp:2026-12-09
-CVE-2026-140235 exp:2026-12-09
-CVE-2026-140236 exp:2026-12-09
-CVE-2026-140238 exp:2026-12-09
-CVE-2026-140239 exp:2026-12-09
-CVE-2026-140240 exp:2026-12-09
-CVE-2026-140241 exp:2026-12-09
-CVE-2026-140242 exp:2026-12-09
-CVE-2026-140244 exp:2026-12-09
-CVE-2026-140245 exp:2026-12-09
-CVE-2026-140246 exp:2026-12-09
-CVE-2026-140247 exp:2026-12-09
-CVE-2026-140248 exp:2026-12-09
-CVE-2026-140249 exp:2026-12-09
-CVE-2026-140250 exp:2026-12-09
-CVE-2026-140251 exp:2026-12-09
-CVE-2026-140252 exp:2026-12-09
+CVE-2026-140234 exp:2026-12-14
+CVE-2026-140235 exp:2026-12-14
+CVE-2026-140236 exp:2026-12-14
+CVE-2026-140238 exp:2026-12-14
+CVE-2026-140239 exp:2026-12-14
+CVE-2026-140240 exp:2026-12-14
+CVE-2026-140241 exp:2026-12-14
+CVE-2026-140242 exp:2026-12-14
+CVE-2026-140244 exp:2026-12-14
+CVE-2026-140245 exp:2026-12-14
+CVE-2026-140246 exp:2026-12-14
+CVE-2026-140247 exp:2026-12-14
+CVE-2026-140248 exp:2026-12-14
+CVE-2026-140249 exp:2026-12-14
+CVE-2026-140250 exp:2026-12-14
+CVE-2026-140251 exp:2026-12-14
+CVE-2026-140252 exp:2026-12-14
+
+# tar 7.5.22 bundled in npm 12.2.3 and 7.5.24 bundled in pnpm 12.26.0, the latest releases (checked 2026-12-07), fixed only in tar 8.0.0
+# The entry expires on its own, so that an npm and a pnpm release bundling tar 8 are looked for again.
+CVE-2026-140229 exp:2026-12-14
+CVE-2026-140230 exp:2026-12-14
+CVE-2026-140231 exp:2026-12-14

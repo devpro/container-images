@@ -31,8 +31,8 @@ services:
   setup_users:
     image: centos:7
     container_name: setup_users
-    volumes: ['./scripts/setup-users.sh:/usr/local/bin/setup-users.sh:ro']
-    command: ['/bin/bash', '-c', 'cat /usr/local/bin/setup-users.sh | tr -d "\r" | bash']
+    volumes: ['./scripts/setup_users.sh:/usr/local/bin/setup_users.sh:ro']
+    command: ['/bin/bash', '-c', 'cat /usr/local/bin/setup_users.sh | tr -d "\r" | bash']
     environment: ['ELASTIC_PASSWORD=${ELASTIC_PASSWORD}']
     networks: ['stack']
     depends_on: ['elasticsearch']

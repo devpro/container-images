@@ -2,8 +2,8 @@
 
 runner:
   image: ghcr.io/devpro/ubuntu-node:latest
-  # The scan jobs build an image and scan it through the host Docker daemon, and the parity check builds one and runs it.
-  docker: ["runner-image-scan*", "demo-image-scan*", "runner-parity*"]
+  # The scan jobs build an image and scan it through a Docker daemon of their own, and the parity check builds one and runs it.
+  isolatedDocker: ["runner-image-scan*", "demo-image-scan*", "runner-parity*"]
 
 workflow:
   onDisallowedAction: fail

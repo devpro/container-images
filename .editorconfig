@@ -3,35 +3,30 @@ root = true
 [*]
 charset = utf-8
 end_of_line = lf
-insert_final_newline = true
-
-[*.{config,conf,csproj,js,json,nuspec,props,resx,targets,tasks,ts,xml,yml}]
 indent_size = 2
 indent_style = space
+insert_final_newline = true
+max_line_length = 180
 trim_trailing_whitespace = true
+
+[*.md]
+max_line_length = 240
+trim_trailing_whitespace = false
 
 [*.cs]
 dotnet_sort_system_directives_first = true
 indent_size = 4
-indent_style = space
-trim_trailing_whitespace = true
 
 [*.{php,py}]
 indent_size = 4
-indent_style = space
-trim_trailing_whitespace = true
 
 [*.go]
 indent_size = 4
 indent_style = tab
-trim_trailing_whitespace = true
-
-[*.md]
-indent_size = 2
-indent_style = space
-trim_trailing_whitespace = false
 
 [Dockerfile]
 indent_size = 4
-indent_style = space
-trim_trailing_whitespace = true
+
+# leaves generated and vendored files to their tool, which writes lines longer than any limit
+[{*.lock,*.min.css,*.min.js,package-lock.json}]
+max_line_length = off

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Compares the userland of an image with the one of the machine running the script, a GitHub hosted runner in CI.
-# A runner image moving to another implementation of a tool (GNU to uutils coreutils, bash to a new minor, another default Node.js) then fails the image's pipeline, not the next pipeline of a project using it.
+# A runner image moving to another implementation of a tool (GNU to uutils coreutils, bash to a new minor, another default Node.js)
+# then fails the image's pipeline, not the next pipeline of a project using it.
 # Versions within an implementation are left out, as the runner image and the image are rebuilt on different days from the same archive.
 # Git is reported only, as the runner installs it from the git-core PPA, a third party repository the image does without.
 #

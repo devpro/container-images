@@ -1,6 +1,6 @@
 module github.com/devpro/cow-demo
 
-go 1.22
+go 1.27
 
 require github.com/urfave/cli/v2 v2.27.7
 
