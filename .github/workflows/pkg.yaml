@@ -129,7 +129,9 @@ jobs:
       container-registry: ghcr.io
       create-latest: ${{ github.ref_name == 'main' && matrix.node == '24' }}
       # The base is the one this run published, or the published one of the same major when this run left it out.
-      extra-build-arguments: BASE_IMAGE=ghcr.io/${{ github.repository_owner }}/ubuntu-node:${{ (needs.select.outputs.ubuntu-node == 'true' && github.ref_name != 'main') && format('{0}-1.0.{1}', matrix.node, github.run_id) || matrix.node }}
+      extra-build-arguments: >-
+        BASE_IMAGE=ghcr.io/${{ github.repository_owner }}/ubuntu-node:${{
+        (needs.select.outputs.ubuntu-node == 'true' && github.ref_name != 'main') && format('{0}-1.0.{1}', matrix.node, github.run_id) || matrix.node }}
       image-definition: src/ubuntu-node-playwright/Dockerfile
       image-name: ubuntu-node-playwright
       image-path: ghcr.io/${{ github.repository_owner }}
@@ -152,7 +154,9 @@ jobs:
     with:
       container-registry: ghcr.io
       create-latest: ${{ github.ref_name == 'main' }}
-      extra-build-arguments: BASE_IMAGE=ghcr.io/${{ github.repository_owner }}/ubuntu-dotnet:${{ contains(needs.select.outputs.runner-images, '"ubuntu-dotnet"') && format('1.0.{0}', github.run_id) || 'latest' }}
+      extra-build-arguments: >-
+        BASE_IMAGE=ghcr.io/${{ github.repository_owner }}/ubuntu-dotnet:${{
+        contains(needs.select.outputs.runner-images, '"ubuntu-dotnet"') && format('1.0.{0}', github.run_id) || 'latest' }}
       image-definition: src/ubuntu-dotnet-playwright/Dockerfile
       image-name: ubuntu-dotnet-playwright
       image-path: ghcr.io/${{ github.repository_owner }}

@@ -22,7 +22,8 @@ Environment variables:
 - `REMOVE_INTERVAL`: how long after `EXPIRE_INTERVAL` until we remove the icon (default: 20s)
 - `SKIP_ERRORS`: set this to prevent errors from counting
 - `METADATA`: extra text at bottom of info area
-- `CONTAINER_COLOR`: what color the container background should be (default: black). Valid options are any color from the CSS pallet, including:
+- `CONTAINER_COLOR`: what color the container background should be (default: black).
+  Valid options are any color from the CSS pallet, including:
   - red
   - orange
   - yellow
@@ -34,7 +35,8 @@ Environment variables:
   - purple
   - pink
   - black
-- `PETS`: The kind of pet shown in each container. Valid options are:
+- `PETS`: The kind of pet shown in each container.
+  Valid options are:
   - cows
   - chameleons
   - cowmeleons
@@ -69,7 +71,10 @@ Build web content files (not working for the moment):
 cd ui && npm install
 cp -f semantic.theme.config semantic/src/theme.config && mkdir -p semantic/src/themes/app && cp -rf semantic.theme/* semantic/src/themes/app
 cd semantic && npx gulp build
-mkdir -p ../../static/dist/themes/default/ && cp -f dist/semantic.min.css ../../static/dist/semantic.min.css && cp -f dist/semantic.min.js ../../static/dist/semantic.min.js && cp -r dist/themes/default/assets ../../static/dist/themes/default/
+mkdir -p ../../static/dist/themes/default/
+cp -f dist/semantic.min.css ../../static/dist/semantic.min.css
+cp -f dist/semantic.min.js ../../static/dist/semantic.min.js
+cp -r dist/themes/default/assets ../../static/dist/themes/default/
 cd ../..
 ```
 
@@ -101,10 +106,11 @@ Open [localhost:8080](http://localhost:8080)
 
 ## Paths
 
-By default the loaded page will reach back to `/demo` every `REFRESH_INTERVAL` and use the returned information to update the display. Other paths are:
+By default the loaded page will reach back to `/demo` every `REFRESH_INTERVAL` and use the returned information to update the display.
+Other paths are:
 
-- `/info` - returns some additional information about the replica serving the request
-- `/load` - adds a 2s delay to the response from `/info` - use this for putting artificial load on the system and watching the replicas scale
+- `/info`: returns some additional information about the replica serving the request
+- `/load`: adds a 2s delay to the response from `/info`, for putting artificial load on the system and watching the replicas scale
 
 ## Backlog
 

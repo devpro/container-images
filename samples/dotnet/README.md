@@ -30,7 +30,7 @@ docker run --rm -it -p 8000:80 -p 8001:443 \
   -v %USERPROFILE%\.aspnet\https:/https/ \
   --name aspnetcorewebsample devpro-samples/aspnetcore-web
 
-# open http://localhost:8000/ in a browser (you should be redirected to https://localhost:8001/)
+# open http://localhost:8000/ in a browser (it redirects to https://localhost:8001/)
 
 # if there is an issue (direct crash), replace the ENTRYPOINT line by CMD "/bin/bash" in Dockerfile, build the image and run a new container
 docker run -i -t -p 8080:80 devpro-samples/aspnetcore-web
@@ -38,7 +38,7 @@ docker run -i -t -p 8080:80 devpro-samples/aspnetcore-web
 
 ## How to run on Kubernetes
 
-__Tip__: On Windows, you can use Git Bash to get some interesting Linux programs (kubectl and minikube exe file to manually copy in C:\Program Files\Git\mingw64\bin).
+__Tip__: On Windows, Git Bash gives some interesting Linux programs (kubectl and minikube exe file to manually copy in C:\Program Files\Git\mingw64\bin).
 
 ```bash
 # first push the image on a repository accessible from the nodes
