@@ -21,6 +21,7 @@ command -v trivy >/dev/null || { echo "❌ trivy is not installed, see https://g
 built=()
 containers=()
 # removes only what this run created, by name, so that no other image or build cache goes with it
+# shellcheck disable=SC2329 # runs from the EXIT trap, which ShellCheck does not follow
 cleanup() {
   local c i
   for c in "${containers[@]}"; do docker rm -f "$c" >/dev/null 2>&1 || true; done
@@ -60,18 +61,28 @@ build() {
   built+=("$(ref_of "$image")")
 }
 
-# fails on the findings the CI fails on, with the same flags and ignore file
+# fails on the findings the CI fails on, with the same flags and ignore file, and prints the report only on a failure,
+# which shows a scanner error as well, since Trivy exits with 1 for both
 scan_definition() {
-  local folder
+  local folder output rc=0
   folder=$(mktemp -d)
   cp "src/$1/Dockerfile" "$folder/Dockerfile"
-  trivy config --disable-telemetry --quiet --format table --severity "$severity" --exit-code 1 --ignorefile "$ignore_file" "$folder" || { rm -rf "$folder"; return 1; }
+  output=$(trivy config --disable-telemetry --quiet --format table --severity "$severity" --exit-code 1 --ignorefile "$ignore_file" "$folder" 2>&1) || rc=$?
   rm -rf "$folder"
+  if [ "$rc" -ne 0 ]; then
+    echo "$output"
+  fi
+  return "$rc"
 }
 
 scan_image() {
-  trivy image --disable-telemetry --quiet --format table --severity "$severity" --exit-code 1 --no-progress --ignore-unfixed \
-    --pkg-types os,library --ignorefile "$ignore_file" "$(ref_of "$1")"
+  local output rc=0
+  output=$(trivy image --disable-telemetry --quiet --format table --severity "$severity" --exit-code 1 --no-progress --ignore-unfixed \
+    --pkg-types os,library --ignorefile "$ignore_file" "$(ref_of "$1")" 2>&1) || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    echo "$output"
+  fi
+  return "$rc"
 }
 
 # runs the tools a pipeline calls, as the user a job gets, uid 1000 in the Ubuntu images and root in the Alpine base
@@ -110,22 +121,35 @@ run_demo() {
 }
 
 status=0
+# prints the result of one check, and records a failure in the exit status
+check() {
+  local label=$1
+  shift
+  if "$@"; then
+    echo "✅ $label"
+  else
+    echo "❌ $label"
+    status=1
+  fi
+}
+
 for image in "${images[@]}"; do
   [ -f "src/$image/Dockerfile" ] || { echo "❌ $image: no src/$image/Dockerfile" >&2; status=1; continue; }
-  case "$image" in
-    # matches skip-definition-scan in ci.yaml
-    alpine-node) echo "⏭️ $image: definition scan left out, as in ci.yaml" ;;
-    *) scan_definition "$image" && echo "✅ $image: definition scan" || { echo "❌ $image: definition scan"; status=1; } ;;
-  esac
+  # matches skip-definition-scan in ci.yaml
+  if [ "$image" = alpine-node ]; then
+    echo "⏭️ $image: definition scan left out, as in ci.yaml"
+  else
+    check "$image: definition scan" scan_definition "$image"
+  fi
   if ! build "$image"; then
     echo "❌ $image: build"
     status=1
     continue
   fi
-  scan_image "$image" >/dev/null 2>&1 && echo "✅ $image: image scan" || { scan_image "$image" || true; echo "❌ $image: image scan"; status=1; }
+  check "$image: image scan" scan_image "$image"
   case "$image" in
-    alpine-node | ubuntu-*) run_runner "$image" && echo "✅ $image: run" || { echo "❌ $image: run"; status=1; } ;;
-    *) run_demo "$image" && echo "✅ $image: run" || { echo "❌ $image: run"; status=1; } ;;
+    alpine-node | ubuntu-*) check "$image: run" run_runner "$image" ;;
+    *) check "$image: run" run_demo "$image" ;;
   esac
 done
 exit "$status"
