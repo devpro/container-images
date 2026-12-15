@@ -120,36 +120,42 @@ run_demo() {
   [ "$code" = "$expected" ] && [[ " $users" != *" root "* ]] && [[ " $users" != *" 0 "* ]]
 }
 
-status=0
-# prints the result of one check, and records a failure in the exit status
-check() {
-  local label=$1
-  shift
-  if "$@"; then
-    echo "✅ $label"
-  else
-    echo "❌ $label"
-    status=1
-  fi
+# runs a runner image as a pipeline job does, and a demo as a client of its server does
+run_image() {
+  case "$1" in
+    alpine-node | ubuntu-*) run_runner "$1" ;;
+    *) run_demo "$1" ;;
+  esac
 }
 
+status=0
 for image in "${images[@]}"; do
   [ -f "src/$image/Dockerfile" ] || { echo "❌ $image: no src/$image/Dockerfile" >&2; status=1; continue; }
   # matches skip-definition-scan in ci.yaml
   if [ "$image" = alpine-node ]; then
     echo "⏭️ $image: definition scan left out, as in ci.yaml"
+  elif scan_definition "$image"; then
+    echo "✅ $image: definition scan"
   else
-    check "$image: definition scan" scan_definition "$image"
+    echo "❌ $image: definition scan"
+    status=1
   fi
   if ! build "$image"; then
     echo "❌ $image: build"
     status=1
     continue
   fi
-  check "$image: image scan" scan_image "$image"
-  case "$image" in
-    alpine-node | ubuntu-*) check "$image: run" run_runner "$image" ;;
-    *) check "$image: run" run_demo "$image" ;;
-  esac
+  if scan_image "$image"; then
+    echo "✅ $image: image scan"
+  else
+    echo "❌ $image: image scan"
+    status=1
+  fi
+  if run_image "$image"; then
+    echo "✅ $image: run"
+  else
+    echo "❌ $image: run"
+    status=1
+  fi
 done
 exit "$status"
