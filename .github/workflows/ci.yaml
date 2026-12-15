@@ -22,17 +22,14 @@ permissions:
 jobs:
   markup-lint:
     name: Markup
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@cab5721c896a7929bb84381a391df161e70facc9
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@18357246bf983a5d70e9519651583c7247f844d6
 
   runner-image-scan:
     name: "Image ${{ matrix.image-name }}"
     strategy:
       matrix:
         include:
-          # leaves the definition scan out, because the Alpine base runs as root as the official image does, so that a build stage can install packages,
-          # and an ignore file entry cannot name one definition
           - image-name: alpine-node
-            skip-definition-scan: true
           - image-name: ubuntu-node
           - image-name: ubuntu-node-playwright
             base-image-definition: src/ubuntu-node/Dockerfile
@@ -40,10 +37,9 @@ jobs:
           - image-name: ubuntu-dotnet-playwright
             base-image-definition: src/ubuntu-dotnet/Dockerfile
           - image-name: ubuntu-ruby
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-scan.yml@cab5721c896a7929bb84381a391df161e70facc9
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-scan.yml@18357246bf983a5d70e9519651583c7247f844d6
     with:
       base-image-definition: ${{ matrix.base-image-definition || '' }}
-      definition-scan: ${{ !matrix.skip-definition-scan }}
       image-definition: src/${{ matrix.image-name }}/Dockerfile
       image-name: ${{ matrix.image-name }}
       image-path: ghcr.io/${{ github.repository_owner }}
@@ -82,7 +78,7 @@ jobs:
     strategy:
       matrix:
         image-name: [cow-demo, game-2048, rancher-helloworld, redirect-server]
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-scan.yml@cab5721c896a7929bb84381a391df161e70facc9
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-container-scan.yml@18357246bf983a5d70e9519651583c7247f844d6
     with:
       image-definition: Dockerfile
       image-name: ${{ matrix.image-name }}

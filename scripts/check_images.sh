@@ -63,10 +63,12 @@ build() {
 
 # fails on the findings the CI fails on, with the same flags and ignore file, and prints the report only on a failure,
 # which shows a scanner error as well, since Trivy exits with 1 for both
+# copies the definition under its path from the repository root, as the CI does, so that an ignore file entry names one definition
 scan_definition() {
   local folder output rc=0
   folder=$(mktemp -d)
-  cp "src/$1/Dockerfile" "$folder/Dockerfile"
+  mkdir -p "$folder/src/$1"
+  cp "src/$1/Dockerfile" "$folder/src/$1/Dockerfile"
   output=$(trivy config --disable-telemetry --quiet --format table --severity "$severity" --exit-code 1 --ignorefile "$ignore_file" "$folder" 2>&1) || rc=$?
   rm -rf "$folder"
   if [ "$rc" -ne 0 ]; then
@@ -131,10 +133,7 @@ run_image() {
 status=0
 for image in "${images[@]}"; do
   [ -f "src/$image/Dockerfile" ] || { echo "❌ $image: no src/$image/Dockerfile" >&2; status=1; continue; }
-  # matches skip-definition-scan in ci.yaml
-  if [ "$image" = alpine-node ]; then
-    echo "⏭️ $image: definition scan left out, as in ci.yaml"
-  elif scan_definition "$image"; then
+  if scan_definition "$image"; then
     echo "✅ $image: definition scan"
   else
     echo "❌ $image: definition scan"

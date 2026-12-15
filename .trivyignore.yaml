@@ -1,6 +1,13 @@
 # lists the findings with no release to move to yet, for the definition and image scans of github-workflow-parts and scripts/check_images.sh,
-# each with an expiry, so that a release carrying the fix is looked for again
+# each with an expiry, so that a release carrying the fix is looked for again, and the findings kept by design, which do not expire
 
+misconfigurations:
+  - id: DS-0002
+    paths:
+      - src/alpine-node/Dockerfile
+    statement: >-
+      the Alpine base runs as root, as the official node image does, so that a build stage can install packages,
+      and its node user (uid 1000) is there for the stage running the application
 vulnerabilities:
   - id: CVE-2026-17106
     paths:
