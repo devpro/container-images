@@ -31,7 +31,7 @@ docker build . -t devprofr/game2048:local --no-cache
 Run a container locally:
 
 ```bash
-docker run --rm -p 8080:80 devprofr/game2048:local
+docker run --rm -p 8080:8080 devprofr/game2048:local
 ```
 
 Open [localhost:8080](http://localhost:8080) and enjoy 😁

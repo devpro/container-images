@@ -29,7 +29,10 @@ jobs:
     strategy:
       matrix:
         include:
+          # leaves the definition scan out, because the Alpine base runs as root as the official image does, so that a build stage can install packages,
+          # and an ignore file entry cannot name one definition
           - image-name: alpine-node
+            skip-definition-scan: true
           - image-name: ubuntu-node
           - image-name: ubuntu-node-playwright
             base-image-definition: src/ubuntu-node/Dockerfile
@@ -40,6 +43,7 @@ jobs:
     uses: devpro/github-workflow-parts/.github/workflows/reusable-container-scan.yml@cab5721c896a7929bb84381a391df161e70facc9
     with:
       base-image-definition: ${{ matrix.base-image-definition || '' }}
+      definition-scan: ${{ !matrix.skip-definition-scan }}
       image-definition: src/${{ matrix.image-name }}/Dockerfile
       image-name: ${{ matrix.image-name }}
       image-path: ghcr.io/${{ github.repository_owner }}

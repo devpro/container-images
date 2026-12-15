@@ -22,4 +22,6 @@ COPY --from=buildgo /go/src/cow-demo /bin/cow-demo
 #COPY --from=buildjs /usr/src/app/ui/semantic/dist/semantic.min.js /static/dist/semantic.min.js
 #COPY --from=buildjs /usr/src/app/ui/semantic/dist/themes/default/assets /static/dist/themes/default/
 EXPOSE 8080
+# runs as a user without privileges, named by uid because the minimal image has no user database and a Kubernetes pod with runAsNonRoot checks a uid
+USER 65532
 ENTRYPOINT ["/bin/cow-demo"]
