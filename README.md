@@ -29,6 +29,7 @@ They run on the Ubuntu release of `ubuntu-latest`, so a script behaves in a loca
 
 - [NextPortal](src/nextportal/README.md)
 - [Tiny File Manager](src/tinyfilemanager/README.md)
+- [Vulnerable .NET](src/vulnerable-dotnet/README.md)
 
 ## Utilities
 

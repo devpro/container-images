@@ -26,10 +26,12 @@ ARG PNPM_VERSION
 # gawk is the awk of a hosted runner, taking over from the mawk of the Ubuntu base through a higher alternatives priority, so an awk script meets the same dialect.
 # libatomic1 is the one library Node links against that the Ubuntu base lacks.
 # The Ubuntu image is rebuilt less often than Ubuntu publishes security fixes, which an image scan reports.
+# pebble comes with the Ubuntu base outside any package, so no upgrade patches it, and no job calls it, so it goes rather than carry the Go findings of its build.
 RUN apt-get update \
   && apt-get upgrade -y \
   && apt-get install -y --no-install-recommends ca-certificates curl g++ gawk git jq libatomic1 make pipx unzip zip \
-  && rm -rf /var/lib/apt/lists/*
+  && rm -rf /var/lib/apt/lists/* \
+  && rm /usr/bin/pebble
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/include/node /usr/local/include/node
