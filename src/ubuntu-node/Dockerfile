@@ -25,11 +25,12 @@ ARG PNPM_VERSION
 # g++ and make build the native modules an npm install compiles when no prebuilt binary matches, as on a hosted runner.
 # gawk is the awk of a hosted runner, taking over from the mawk of the Ubuntu base through a higher alternatives priority, so an awk script meets the same dialect.
 # libatomic1 is the one library Node links against that the Ubuntu base lacks.
+# openssh-client gives ssh-keygen, which signs and verifies files, and ssh, as on a hosted runner.
 # The Ubuntu image is rebuilt less often than Ubuntu publishes security fixes, which an image scan reports.
 # pebble comes with the Ubuntu base outside any package, so no upgrade patches it, and no job calls it, so it goes rather than carry the Go findings of its build.
 RUN apt-get update \
   && apt-get upgrade -y \
-  && apt-get install -y --no-install-recommends ca-certificates curl g++ gawk git jq libatomic1 make pipx unzip zip \
+  && apt-get install -y --no-install-recommends ca-certificates curl g++ gawk git jq libatomic1 make openssh-client pipx unzip zip \
   && rm -rf /var/lib/apt/lists/* \
   && rm /usr/bin/pebble
 
